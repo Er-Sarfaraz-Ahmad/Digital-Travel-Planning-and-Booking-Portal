@@ -1,0 +1,19 @@
+<h2 class="title">All Destinations</h2>
+
+<input type="text" placeholder="Search " [(ngModel)]="searchText">
+
+<select [(ngModel)]="selectedType">
+  <option>All</option>
+  <option>Paris</option>
+  <option>New York</option>
+  <option>London</option>
+</select>
+
+<div class="cards">
+  <div class="card" *ngFor="let d of filteredDestinations">
+    <img [src]="d.img" />
+    <h3>{{ d.name }}</h3>
+    <p>{{ d.type }}</p>
+    <button routerLink="/booking">Book Now</button>
+  </div>
+</div>
