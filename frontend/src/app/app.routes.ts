@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { HomeComponent } from './home/home';
 import { BookingComponent } from './booking/booking';
 import { LoginComponent } from './login/login';
-import { DestinationsComponent } from './destinations/destinations';
+import { DestinationsComponent } from './destination/destinations';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },

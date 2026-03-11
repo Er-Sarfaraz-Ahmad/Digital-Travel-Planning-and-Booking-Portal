@@ -1,4 +1,25 @@
-.title {
-  text-align: center;
-  margin: 40px 0 20px;
+.booking-form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+}
+
+.booking-form input,
+.booking-form select {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.booking-form button {
+  margin-top: 10px;
+}
+.success-msg{
+  margin-top:20px;
+  color:#4caf50;
+  font-weight:bold;
+  text-align:center;
 }

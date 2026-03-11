@@ -1,1 +1,62 @@
-<p class="title">Bookings Are Open </p>
+<h2 class="title">Book Your Trip</h2>
+
+<form class="booking-form" #bookingForm="ngForm">
+
+  <input
+type="text"
+name="name"
+placeholder="Full Name"
+[(ngModel)]="name"
+required
+>
+
+<input
+type="email"
+name="email"
+placeholder="Email"
+[(ngModel)]="email"
+required
+>
+
+<input
+type="date"
+name="date"
+[(ngModel)]="date"
+required
+>
+
+<select
+name="destination"
+[(ngModel)]="destination"
+required>
+
+<option value="">Select Destination</option>
+<option>Paris</option>
+<option>New York</option>
+<option>Pattaya</option>
+
+</select>
+
+  <button 
+  type="submit"
+  [disabled]="bookingForm.invalid"
+  (click)="confirmBooking()"
+>
+  Confirm Booking
+</button>
+
+
+
+</form>
+<div class="modal" *ngIf="bookingSuccess">
+  <div class="modal-content">
+
+    <h2>🎉 Booking Successful!</h2>
+    <p>Your trip has been booked successfully.</p>
+
+    <button (click)="closePopup()">
+      OK
+    </button>
+
+  </div>
+</div>
