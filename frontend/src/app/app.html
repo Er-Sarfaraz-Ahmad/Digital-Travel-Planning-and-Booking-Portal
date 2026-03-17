@@ -1,19 +1,74 @@
-<nav class="navbar">
+<header class="navbar" [class.scrolled]="isScrolled">
 
-  <div class="logo">Destination Tour</div>
+  <div class="nav-container">
 
-  <div class="menu-toggle" (click)="menuOpen = !menuOpen">
-    ☰
+    <!-- LOGO -->
+    <div class="logo">
+  <img src="assets/logo2.jpg" alt="logo">
+  <span>ExploreX</span>
+</div>
+    <!-- NAV LINKS -->
+    <nav class="nav-links" [class.active]="menuOpen">
+      <a routerLink="/" routerLinkActive="active">Home</a>
+      <a routerLink="/destinations" routerLinkActive="active">Destinations</a>
+      <a routerLink="/bookings" routerLinkActive="active">My Bookings</a>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <button class="cta">Plan My Trip</button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="menu-toggle" (click)="toggleMenu()">☰</div>
+
   </div>
 
-  <ul [class.active]="menuOpen">
-    <li><a routerLink="/">Home</a></li>
-<li><a routerLink="/destinations">Destinations</a></li>
-<li><a routerLink="/booking">Booking</a></li>
-<li><a routerLink="/bookings">My Bookings</a></li>
-<li><a routerLink="/login">Login</a></li>
-  </ul>
+</header>
 
-</nav>
-
+<!-- MAIN CONTENT -->
 <router-outlet></router-outlet>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-section">
+      <h2 class="footer-logo">ExploreX</h2>
+      <p>
+        Explore the world with us. Discover amazing places, book your dream
+        vacation, and create unforgettable memories.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a routerLink="/">Home</a>
+      <a routerLink="/destinations">ExploreX</a>
+      <a routerLink="/bookings">Bookings</a>
+      <a routerLink="/login">Login</a>
+    </div>
+
+    <!-- SUPPORT -->
+    <div class="footer-section">
+      <h3>Support</h3>
+      <a href="#">Help Center</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact Us</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>Email: support@explorex.com</p>
+      <p>Phone: +91 9876543210</p>
+      <p>Location: India</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 ExploreX. All rights reserved.
+  </div>
+</footer>

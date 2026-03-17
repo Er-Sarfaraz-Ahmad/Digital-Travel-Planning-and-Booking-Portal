@@ -1,27 +1,64 @@
 <div class="hero">
-  <div class="hero-content">
-    <h1>Discover The World With Us</h1>
-<p>Plan unforgettable journeys to the most beautiful destinations</p>
-    <p>Choose beautiful places and create memories</p>
-    <button routerLink="/destinations">View Destinations</button>
+
+  <!-- 🎥 Background Video -->
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="assets/videos/4.mp4" type="video/mp4">
+  </video>
+
+  <!-- 🌑 Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- 🖼 CENTER SLIDER BOX -->
+  <div class="slider-box">
+
+    <div class="slider">
+  <div class="slider-track"
+       [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+
+    <div class="slide" *ngFor="let slide of slides">
+      <img [src]="slide.image">
+
+      <div class="slide-content">
+        <h2>{{ slide.title }}</h2>
+        <button>{{ slide.button }}</button>
+      </div>
+    </div>
+
   </div>
 </div>
 
-<h2 class="title">Popular Destinations</h2>
+    <!-- DOTS -->
+    <div class="dots">
+      <span 
+        *ngFor="let s of slides; let i = index"
+        [class.active]="i === currentIndex"
+        (click)="goToSlide(i)"
+      ></span>
+    </div>
+
+  </div>
+
+  <!-- 🔍 SEARCH -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search destinations...">
+    <button>Search</button>
+  </div>
+
+</div>
 
 <div class="cards">
-  <div class="card">
-    <img src="/assets/images/1.jpg" />
-    <h3>Paris</h3>
+  <div class="card" *ngFor="let d of filteredDestinations">
+    <img [src]="d.img" [alt]="d.name">
+    <div class="card-body">
+      <h3>{{ d.name }}</h3>
+      <p class="country">{{ d.country }}</p>
+      <p class="price">₹ {{ d.price }}</p>
+      <p class="rating">⭐ {{ d.rating }} Rating</p>
+      <button [routerLink]="['/destination', d.id]">View Details</button>
+    </div>
   </div>
+</div>
 
-  <div class="card">
-    <img src="/assets/images/2.jpg" />
-    <h3>New York</h3>
-  </div>
-
-  <div class="card">
-    <img src="/assets/images/3.jpg" />
-    <h3>Pataya</h3>
-  </div>
+<div *ngIf="filteredDestinations.length === 0" class="empty-state">
+  <p>No destinations found for "{{ searchText }}"</p>
 </div>

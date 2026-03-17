@@ -1,25 +1,229 @@
+/* ===== NAVBAR ===== */
 .navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  padding: 15px 0; /* 🔥 remove side padding */
+  z-index: 1000;
+
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+
+  transition: all 0.3s ease;
+}
+
+/* SCROLL EFFECT */
+.navbar.scrolled {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+/* ===== CONTAINER (CENTER FIX) ===== */
+.nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(90deg,#ff9800,#ffb300);
-  padding: 15px 40px;
+
+  max-width: 1200px;   /* 🔥 aligns with your page */
+  margin: 0 auto;
+  padding: 0 15px;     /* 🔥 side spacing */
+  width: 100%;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* LINKS */
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* ACTIVE */
+.nav-links a.active {
+  color: #ff3b3b;
+}
+
+/* HOVER */
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* UNDERLINE ANIMATION */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: #ff3b3b;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===== CTA BUTTON ===== */
+.cta {
+  background: linear-gradient(45deg, #ff3b3b, #ff6a00);
+  border: none;
+  padding: 8px 16px;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+/* CTA HOVER */
+.cta:hover {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(255, 59, 59, 0.5);
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  .nav-container {
+    padding: 0 15px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background: rgba(0,0,0,0.95);
+    width: 220px;
+    padding: 20px;
+    border-radius: 12px;
+
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* ===== GLOBAL FIX ===== */
+body {
+  overflow-x: hidden;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0f172a;
+  color: #cbd5f5;
+  padding: 60px 20px 20px;
+  margin-top: 60px;
+}
+
+/* CONTAINER */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+/* SECTIONS */
+.footer-section h3 {
+  color: white;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.footer-section p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+/* LOGO */
+.footer-logo {
+  color: white;
+  margin-bottom: 10px;
+}
+
+/* LINKS */
+.footer-section a {
+  display: block;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-section a:hover {
+  color: #ff3b3b;
+  transform: translateX(5px);
+}
+
+/* BOTTOM */
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 40px;
+  padding-top: 15px;
+  font-size: 13px;
+  color: #94a3b8;
 }
 
 .logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: white;
-}
-
-.navbar ul {
   display: flex;
-  list-style: none;
-  gap: 25px;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.navbar a {
-  text-decoration: none;
-  color: white;
-  font-weight: 500;
+/* LOGO IMAGE */
+.logo img {
+  height: 38px;   /* 🔥 perfect size */
+  width: auto;
+  border-radius: 6px; /* optional */
 }

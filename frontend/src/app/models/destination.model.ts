@@ -1,10 +1,10 @@
 export interface Destination {
-
   id: number;
   name: string;
+  type: string;
   country: string;
   price: number;
-  image: string;
+  img: string;
   description: string;
-
+  rating: number;
 }

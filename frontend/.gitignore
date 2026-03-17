@@ -44,3 +44,5 @@ __screenshots__/
 Thumbs.db
 frontend/.angular/
 frontend/node_modules/
+node_modules
+node_modules

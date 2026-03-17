@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 import { Booking } from '../models/booking.model';
 
 @Injectable({
@@ -6,18 +7,34 @@ import { Booking } from '../models/booking.model';
 })
 export class BookingService {
 
-  saveBooking(data: Booking){
+  private readonly STORAGE_KEY = 'travel_bookings';
 
-    let bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+  private bookingsSubject = new BehaviorSubject<Booking[]>(this.loadFromStorage());
+  bookings$ = this.bookingsSubject.asObservable();
 
-    bookings.push(data);
-
-    localStorage.setItem("bookings", JSON.stringify(bookings));
-
+  private loadFromStorage(): Booking[] {
+    const saved = localStorage.getItem(this.STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
   }
 
-  getBookings(){
-    return JSON.parse(localStorage.getItem("bookings") || "[]");
+  private saveToStorage(bookings: Booking[]): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(bookings));
   }
 
+  addBooking(booking: Booking): void {
+    const current = this.bookingsSubject.value;
+    const updated = [...current, booking];
+    this.bookingsSubject.next(updated);
+    this.saveToStorage(updated);
+  }
+
+  getBookings(): Booking[] {
+    return this.bookingsSubject.value;
+  }
+
+  deleteBooking(index: number): void {
+    const updated = this.bookingsSubject.value.filter((_, i) => i !== index);
+    this.bookingsSubject.next(updated);
+    this.saveToStorage(updated);
+  }
 }

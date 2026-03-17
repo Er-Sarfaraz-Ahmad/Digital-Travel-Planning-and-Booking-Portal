@@ -1,62 +1,82 @@
-<h2 class="title">Book Your Trip</h2>
+<div class="booking-wrapper">
+  <h2 class="title">Book Your Trip</h2>
 
-<form class="booking-form" #bookingForm="ngForm">
+  <form class="booking-form" #bookingForm="ngForm" (ngSubmit)="confirmBooking()">
 
-  <input
-type="text"
-name="name"
-placeholder="Full Name"
-[(ngModel)]="name"
-required
->
+    <input
+      type="text"
+      name="name"
+      placeholder="Full Name"
+      [(ngModel)]="name"
+      required
+      #nameField="ngModel"
+    >
+    <span class="error-msg" *ngIf="nameField.invalid && nameField.touched">
+      Full name is required
+    </span>
 
-<input
-type="email"
-name="email"
-placeholder="Email"
-[(ngModel)]="email"
-required
->
+    <input
+      type="email"
+      name="email"
+      placeholder="Email"
+      [(ngModel)]="email"
+      required
+      #emailField="ngModel"
+    >
+    <span class="error-msg" *ngIf="emailField.invalid && emailField.touched">
+      Valid email is required
+    </span>
 
-<input
-type="date"
-name="date"
-[(ngModel)]="date"
-required
->
+    <input
+      type="date"
+      name="date"
+      [(ngModel)]="date"
+      [min]="today"
+      required
+    >
 
-<select
-name="destination"
-[(ngModel)]="destination"
-required>
+    <input
+      type="number"
+      name="days"
+      placeholder="Number of Days"
+      [(ngModel)]="days"
+      (input)="calculatePrice()"
+      min="1"
+      required
+    >
 
-<option value="">Select Destination</option>
-<option>Paris</option>
-<option>New York</option>
-<option>Pattaya</option>
+    <select
+      name="destination"
+      [(ngModel)]="destination"
+      (change)="calculatePrice()"
+      required
+    >
+      <option value="">Select Destination</option>
+      <option value="Paris">Paris</option>
+      <option value="New York">New York</option>
+      <option value="Pattaya">Pattaya</option>
+      <option value="London">London</option>
+    </select>
 
-</select>
+    <div class="price-box">
+      <p *ngIf="totalPrice > 0">Total Price: ₹ {{ totalPrice }}</p>
+      <p *ngIf="totalPrice === 0" class="price-hint">
+        Select destination and days to see price
+      </p>
+    </div>
 
-  <button 
-  type="submit"
-  [disabled]="bookingForm.invalid"
-  (click)="confirmBooking()"
->
-  Confirm Booking
-</button>
-
-
-
-</form>
-<div class="modal" *ngIf="bookingSuccess">
-  <div class="modal-content">
-
-    <h2>🎉 Booking Successful!</h2>
-    <p>Your trip has been booked successfully.</p>
-
-    <button (click)="closePopup()">
-      OK
+    <button
+      type="submit"
+      [disabled]="bookingForm.invalid">
+      Confirm Booking
     </button>
 
+  </form>
+
+  <div class="success-overlay" *ngIf="bookingSuccess"></div>
+  <div class="success-box" *ngIf="bookingSuccess">
+    <h2>🎉 Booking Successful!</h2>
+    <p>Your trip has been booked successfully.</p>
+    <button (click)="closePopup()">View My Bookings</button>
   </div>
 </div>

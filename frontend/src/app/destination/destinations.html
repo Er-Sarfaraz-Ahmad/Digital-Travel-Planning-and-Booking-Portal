@@ -1,19 +1,32 @@
-<h2 class="title">All Destinations</h2>
+<h2 class="title">Explore Destinations</h2>
 
-<input type="text" placeholder="Search " [(ngModel)]="searchText">
+<div class="search-filter">
+  <input
+    type="text"
+    placeholder="Search destination..."
+    [(ngModel)]="searchText"
+  >
+  <select [(ngModel)]="selectedType">
+    <option value="All">All</option>
+    <option value="Beach">Beach</option>
+    <option value="City">City</option>
+    <option value="Temple">Temple</option>
+  </select>
+</div>
 
-<select [(ngModel)]="selectedType">
-  <option>All</option>
-  <option>Paris</option>
-  <option>New York</option>
-  <option>London</option>
-</select>
-
-<div class="cards">
+<div class="cards-container">
   <div class="card" *ngFor="let d of filteredDestinations">
-    <img [src]="d.img" />
-    <h3>{{ d.name }}</h3>
-    <p>{{ d.type }}</p>
-    <button routerLink="/booking">Book Now</button>
+    <img [src]="d.img" [alt]="d.name">
+    <div class="card-body">
+      <h3 class="destination-name">{{ d.name }}</h3>
+      <p class="type">{{ d.type }} · {{ d.country }}</p>
+      <p class="price">₹ {{ d.price }}</p>
+      <div class="rating">⭐ {{ d.rating }}</div>
+      <button [routerLink]="['/destination', d.id]">View Details</button>
+    </div>
   </div>
+</div>
+
+<div *ngIf="filteredDestinations.length === 0" class="empty-state">
+  <p>No destinations match your search.</p>
 </div>

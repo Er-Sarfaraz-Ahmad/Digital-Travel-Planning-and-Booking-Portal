@@ -59,3 +59,15 @@ button:hover, .btn:hover {
   width: 100%;
   border-radius: 8px;
 }
+
+/* FORM INPUTS */
+input, select, textarea {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ERROR TEXT */
+.error-msg {
+  color: #ff4d4d;
+  font-size: 12px;
+  margin-top: 4px;
+}
