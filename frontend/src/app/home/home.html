@@ -2,7 +2,7 @@
 
   <!-- 🎥 Background Video -->
   <video autoplay muted loop playsinline class="hero-video">
-    <source src="assets/videos/4.mp4" type="video/mp4">
+    <source src="assets/videos/3.mp4" type="video/mp4">
   </video>
 
   <!-- 🌑 Overlay -->
@@ -12,20 +12,21 @@
   <div class="slider-box">
 
     <div class="slider">
-  <div class="slider-track"
-       [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+      <button class="carousel-btn prev" (click)="prevSlide()" aria-label="Previous slide">‹</button>
+      <div class="slider-track" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
 
-    <div class="slide" *ngFor="let slide of slides">
-      <img [src]="slide.image">
+        <div class="slide" *ngFor="let slide of slides">
+          <img [src]="slide.image">
 
-      <div class="slide-content">
-        <h2>{{ slide.title }}</h2>
-        <button>{{ slide.button }}</button>
+          <div class="slide-content">
+            <h2>{{ slide.title }}</h2>
+            <button>{{ slide.button }}</button>
+          </div>
+        </div>
+
       </div>
+      <button class="carousel-btn next" (click)="nextSlide()" aria-label="Next slide">›</button>
     </div>
-
-  </div>
-</div>
 
     <!-- DOTS -->
     <div class="dots">
@@ -40,8 +41,15 @@
 
   <!-- 🔍 SEARCH -->
   <div class="search-bar">
-    <input type="text" placeholder="Search destinations...">
-    <button>Search</button>
+    <input
+      type="text"
+      placeholder="Search destinations..."
+      [(ngModel)]="searchText"
+      name="search"
+    />
+    <button type="button" (click)="searchText = searchText.trim()">
+      Search
+    </button>
   </div>
 
 </div>
@@ -52,7 +60,7 @@
     <div class="card-body">
       <h3>{{ d.name }}</h3>
       <p class="country">{{ d.country }}</p>
-      <p class="price">₹ {{ d.price }}</p>
+      <p class="price">$ {{ d.price }}</p>
       <p class="rating">⭐ {{ d.rating }} Rating</p>
       <button [routerLink]="['/destination', d.id]">View Details</button>
     </div>

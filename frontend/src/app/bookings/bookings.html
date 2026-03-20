@@ -9,8 +9,11 @@
   <div class="booking-card" *ngFor="let booking of bookings; let i = index">
 
     <div class="card-header">
-      <h3>{{ booking.destination }}</h3>
-      <span class="badge">Confirmed</span>
+      <img class="card-image" [src]="getImage(booking.destination)" [alt]="booking.destination + ' image'" />
+      <div class="card-header-text">
+        <h3>{{ booking.destination }}</h3>
+        <span class="badge">Confirmed</span>
+      </div>
     </div>
 
     <div class="card-body">
@@ -18,7 +21,7 @@
       <p><b>Email:</b> {{ booking.email }}</p>
       <p><b>Date:</b> {{ booking.date | date:'mediumDate' }}</p>
       <p><b>Days:</b> {{ booking.days }}</p>
-      <p class="total-price"><b>Total:</b> ₹ {{ booking.totalPrice }}</p>
+      <p class="total-price"><b>Total:</b> $ {{ booking.totalPrice }}</p>
     </div>
 
     <button class="cancel-btn" (click)="deleteBooking(i)">

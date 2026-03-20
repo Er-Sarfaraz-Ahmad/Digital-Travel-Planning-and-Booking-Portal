@@ -1,29 +1,34 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
+import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
-import { Auth } from '../services/auth';
+import { FormsModule } from '@angular/forms';   // ✅ IMPORTANT
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-login',
-  standalone: true,
-  imports: [FormsModule, NgIf],
+  standalone: true,                              // ✅ IMPORTANT
+  imports: [FormsModule, CommonModule, RouterModule],                        // ✅ IMPORTANT
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
 export class LoginComponent {
 
-  username = '';
+  email = '';
   password = '';
   errorMsg = '';
 
-  constructor(private auth: Auth, private router: Router) {}
+  constructor(private auth: AuthService, private router: Router) {}
 
-  login(): void {
-    if (this.auth.login(this.username, this.password)) {
+  onLogin() {
+    this.errorMsg = '';
+
+    const success = this.auth.login(this.email, this.password);
+
+    if (success) {
       this.router.navigate(['/']);
     } else {
-      this.errorMsg = 'Invalid username or password. Try admin/admin.';
+      this.errorMsg = 'Invalid email or password';
     }
   }
 }

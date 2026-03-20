@@ -11,8 +11,10 @@
     <nav class="nav-links" [class.active]="menuOpen">
       <a routerLink="/" routerLinkActive="active">Home</a>
       <a routerLink="/destinations" routerLinkActive="active">Destinations</a>
-      <a routerLink="/bookings" routerLinkActive="active">My Bookings</a>
-      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/about" routerLinkActive="active">About Us</a>
+      <a routerLink="/bookings" routerLinkActive="active" *ngIf="isLoggedIn()">My Bookings</a>
+      <a routerLink="/login" routerLinkActive="active" *ngIf="!isLoggedIn()">Login</a>
+      <button class="logout-btn" *ngIf="isLoggedIn()" (click)="logout()">Logout</button>
       <button class="cta">Plan My Trip</button>
     </nav>
 

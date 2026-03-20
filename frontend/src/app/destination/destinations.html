@@ -20,7 +20,7 @@
     <div class="card-body">
       <h3 class="destination-name">{{ d.name }}</h3>
       <p class="type">{{ d.type }} · {{ d.country }}</p>
-      <p class="price">₹ {{ d.price }}</p>
+      <p class="price">$ {{ d.price }}</p>
       <div class="rating">⭐ {{ d.rating }}</div>
       <button [routerLink]="['/destination', d.id]">View Details</button>
     </div>

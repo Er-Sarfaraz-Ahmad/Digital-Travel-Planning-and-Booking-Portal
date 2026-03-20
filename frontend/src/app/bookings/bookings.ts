@@ -17,6 +17,17 @@ export class BookingsComponent implements OnInit, OnDestroy {
   bookings: Booking[] = [];
   private sub!: Subscription;
 
+  destinationImages: Record<string, string> = {
+    Paris: 'assets/images/1.jpg',
+    'New York': 'assets/images/2.jpg',
+    Pattaya: 'assets/images/3.jpg',
+    London: 'assets/images/4.jpg'
+  };
+
+  getImage(destination: string): string {
+    return this.destinationImages[destination] || 'assets/images/1.jpg';
+  }
+
   constructor(private bookingService: BookingService) {}
 
   ngOnInit(): void {

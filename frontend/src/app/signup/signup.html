@@ -1,0 +1,71 @@
+<div class="signup-wrapper">
+  <div class="signup-box">
+
+    <h2>Create Account 👋</h2>
+    <p class="subtitle">Join us and start your journey</p>
+
+    <form #signupForm="ngForm" (ngSubmit)="onSignup()">
+
+      <!-- Name -->
+      <input
+        type="text"
+        name="name"
+        placeholder="Enter your full name"
+        [(ngModel)]="name"
+        required
+      />
+
+      <!-- Email -->
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        [(ngModel)]="email"
+        required
+        email
+      />
+
+      <!-- Password -->
+      <input
+        type="password"
+        name="password"
+        placeholder="Create a password"
+        [(ngModel)]="password"
+        required
+        minlength="4"
+      />
+
+      <!-- Confirm Password -->
+      <input
+        type="password"
+        name="confirmPassword"
+        placeholder="Confirm your password"
+        [(ngModel)]="confirmPassword"
+        required
+        minlength="4"
+      />
+
+      <!-- Error -->
+      <p class="error-msg" *ngIf="errorMsg">
+        {{ errorMsg }}
+      </p>
+
+      <!-- Success -->
+      <p class="success-msg" *ngIf="successMsg">
+        {{ successMsg }}
+      </p>
+
+      <!-- Button -->
+      <button type="submit" [disabled]="signupForm.invalid">
+        Sign Up
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>

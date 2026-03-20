@@ -1,34 +1,47 @@
 <div class="login-wrapper">
   <div class="login-box">
-    <h2>Welcome Back</h2>
+
+    <h2>Welcome Back 👋</h2>
     <p class="subtitle">Sign in to your account</p>
 
-    <form #loginForm="ngForm" (ngSubmit)="login()">
+    <form #loginForm="ngForm" (ngSubmit)="onLogin()">
 
+      <!-- Email -->
       <input
-        type="text"
-        name="username"
-        placeholder="Username"
-        [(ngModel)]="username"
+        type="email"
+        name="email"
+        placeholder="Enter your email"
+        [(ngModel)]="email"
         required
-      >
+        email
+      />
 
+      <!-- Password -->
       <input
         type="password"
         name="password"
-        placeholder="Password"
+        placeholder="Enter your password"
         [(ngModel)]="password"
         required
-      >
+        minlength="4"
+      />
 
-      <p class="error-msg" *ngIf="errorMsg">{{ errorMsg }}</p>
+      <!-- Error -->
+      <p class="error-msg" *ngIf="errorMsg">
+        {{ errorMsg }}
+      </p>
 
+      <!-- Button -->
       <button type="submit" [disabled]="loginForm.invalid">
         Login
       </button>
 
     </form>
 
-    <p class="hint">Use: <b>admin</b> / <b>admin</b></p>
+    <p class="signup-text">
+      Don't have an account?
+      <a routerLink="/signup">Sign Up</a>
+    </p>
+
   </div>
 </div>
